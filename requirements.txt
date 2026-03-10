@@ -1,0 +1,6 @@
+feedparser==6.0.11
+trafilatura==1.12.2
+fastapi==0.115.6
+uvicorn==0.32.1
+apscheduler==3.10.4
+python-dateutil==2.9.0.post0

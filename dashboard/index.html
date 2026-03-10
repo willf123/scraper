@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Signal — Newsletter Dashboard</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%234F8CF7'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%23ffffff' font-family='serif' font-weight='bold'>S</text></svg>" />
+</head>
+<body>
+
+<div class="app-wrapper">
+
+  <!-- ── Header ───────────────────────────────────────────── -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">⚡</div>
+        <span class="logo-text">AI Signal</span>
+      </div>
+
+      <div class="header-spacer"></div>
+
+      <div class="last-updated-pill" id="last-updated-pill">
+        <span class="pulse-dot"></span>
+        <span id="last-updated-text">Loading...</span>
+      </div>
+
+      <button class="refresh-btn" id="refresh-btn" title="Refresh articles">
+        <span class="refresh-icon" id="refresh-icon">↻</span>
+        <span>Refresh</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ── Body ─────────────────────────────────────────────── -->
+  <div class="main-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Browse</div>
+
+        <div class="nav-item active" data-filter="all" id="nav-all">
+          <span class="nav-icon">✦</span>
+          <span>All Articles</span>
+          <span class="nav-count" id="count-all">—</span>
+        </div>
+
+        <div class="nav-item" data-filter="bens_bites" id="nav-bens_bites">
+          <span class="nav-icon" style="color:#a78bfa">●</span>
+          <span>Ben's Bites</span>
+          <span class="nav-count" id="count-bens_bites">—</span>
+        </div>
+
+        <div class="nav-item" data-filter="ai_rundown" id="nav-ai_rundown">
+          <span class="nav-icon" style="color:#22d3ee">●</span>
+          <span>AI Rundown</span>
+          <span class="nav-count" id="count-ai_rundown">—</span>
+        </div>
+      </div>
+
+      <div class="sidebar-divider"></div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Library</div>
+
+        <div class="nav-item" data-filter="saved" id="nav-saved">
+          <span class="nav-icon">♡</span>
+          <span>Saved</span>
+          <span class="nav-count" id="count-saved">0</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Feed -->
+    <main class="feed">
+      <div class="feed-header">
+        <div>
+          <h1 class="feed-title" id="feed-title">Today's AI News</h1>
+          <p class="feed-subtitle" id="feed-subtitle">Articles from the last 24 hours</p>
+        </div>
+      </div>
+
+      <!-- Stats row -->
+      <div class="stats-row" id="stats-row" style="display:none">
+        <div class="stat-pill">
+          <strong id="stat-total">0</strong>
+          articles today
+        </div>
+        <div class="stat-pill">
+          <strong id="stat-sources">0</strong>
+          sources
+        </div>
+        <div class="stat-pill">
+          <strong id="stat-saved">0</strong>
+          saved
+        </div>
+      </div>
+
+      <!-- Article grid -->
+      <div class="articles-grid" id="articles-grid">
+        <!-- Skeleton loaders -->
+        <div class="skeleton-card">
+          <div class="skeleton-line short"></div>
+          <div class="skeleton-line medium"></div>
+          <div class="skeleton-line long"></div>
+          <div class="skeleton-line full"></div>
+        </div>
+        <div class="skeleton-card" style="animation-delay:0.1s">
+          <div class="skeleton-line short"></div>
+          <div class="skeleton-line medium"></div>
+          <div class="skeleton-line long"></div>
+          <div class="skeleton-line full"></div>
+        </div>
+        <div class="skeleton-card" style="animation-delay:0.2s">
+          <div class="skeleton-line short"></div>
+          <div class="skeleton-line medium"></div>
+          <div class="skeleton-line long"></div>
+          <div class="skeleton-line full"></div>
+        </div>
+      </div>
+    </main>
+
+  </div><!-- /main-layout -->
+</div><!-- /app-wrapper -->
+
+<!-- Toast container -->
+<div class="toast-container" id="toast-container"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
